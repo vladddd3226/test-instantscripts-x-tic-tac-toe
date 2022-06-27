@@ -10,18 +10,18 @@
     "url": "https://github.com/xims/X-TTT/react_ws_src"
   },
   "scripts": {
-    "start": "node devServer.js",
+    "start": "node init && node devServer.js",
     "lint": "eslint src",
     "test": "jest --coverage",
     "clean": "rimraf dist",
-    "build": "npm run clean && npm run build:webpack",
-    "build:webpack": "cross-env NODE_ENV=production webpack --config webpack.config.prod.js",
-    "build:webpack_dev": "cross-env NODE_ENV=development webpack --config webpack.config.prod.js",
+    "build": "node init && npm run clean && npm run build:webpack",
+    "build:webpack": "node init && cross-env NODE_ENV=production webpack --config webpack.config.prod.js",
+    "build:webpack_dev": "node init && cross-env NODE_ENV=development webpack --config webpack.config.prod.js",
     "bc": "npm run build && npm run build:copyall_win",
     "bu": "npm run build && npm run build:copyupd_win",
     "bv": "npm version patch",
-    "build:copyall_win": "xcopy dist\\* ..\\WS\\public /E /Y /D && xcopy static\\* ..\\WS\\public /E /Y /D",
-    "build:copyupd_win": "copy dist\\bundle.js ..\\WS\\public\\ && copy dist\\style.css ..\\WS\\public\\"
+    "build:copyall_win": "node init && xcopy dist\\* ..\\WS\\public /E /Y /D && xcopy static\\* ..\\WS\\public /E /Y /D",
+    "build:copyupd_win": "node init && copy dist\\bundle.js ..\\WS\\public\\ && copy dist\\style.css ..\\WS\\public\\"
   },
   "dependencies": {
     "ampersand-app": "^2.0.0",
